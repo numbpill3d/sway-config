@@ -1,0 +1,264 @@
+# ============================================================
+# SWAY CONFIG // XENOTREK RICE // BLACK + RED // HARD CORNERS
+# ============================================================
+
+# --- VARIABLES ---
+set $mod Mod4
+set $term kitty
+set $menu env XDG_DATA_DIRS=/var/lib/flatpak/exports/share:/home/deadgirl/.local/share/flatpak/exports/share:/usr/local/share:/usr/share wofi --show drun --style ~/.config/wofi/style.css
+set $locker swaylock -f -c 000000 --inside-color 000000 --ring-color ff0000 --key-hl-color ff0000 --line-color 000000 --text-color ff0000 --separator-color 000000
+
+# --- OUTPUT / WALLPAPER ---
+output * bg #000000 solid_color
+
+# --- CURSOR ---
+seat * xcursor_theme dsi-cursors 24
+
+# --- INPUT ---
+input "type:keyboard" {
+    xkb_options caps:escape
+    repeat_delay 250
+    repeat_rate 40
+}
+input "type:touchpad" {
+    tap enabled
+    natural_scroll enabled
+    dwt enabled
+}
+
+# --- APPEARANCE ---
+# hard corners — no rounding (sway default is 0, explicit for clarity)
+
+# border style: pixel = pure flat bar, no titlebars
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders smart
+
+# color scheme: border / background / text / indicator / child_border
+# class                  border    bg        text      indicator child
+client.focused           #ff0000   #0d0000   #ff0000   #ff3333   #ff0000
+client.focused_inactive  #3a0000   #0d0000   #660000   #3a0000   #3a0000
+client.unfocused         #1a0000   #000000   #330000   #000000   #1a0000
+client.urgent            #ff0000   #1a0000   #ffffff   #ff0000   #ff0000
+client.placeholder       #000000   #000000   #ff0000   #000000   #000000
+client.background        #000000
+
+# gaps — tight but readable
+gaps inner 4
+gaps outer 8
+
+# focus / mouse behavior
+focus_follows_mouse no
+mouse_warping none
+
+# --- FONT ---
+font pango:Terminus 9
+
+# --- TERMINALS ---
+bindsym $mod+Return exec $term
+bindsym $mod+Shift+Return exec $term --class floating_term
+# open second terminal in tile B position (use floating_term so it centers, then drag)
+bindsym $mod+ctrl+Return exec $term --class tile_b
+
+# --- BROWSERS ---
+bindsym $mod+Shift+f exec firefox
+bindsym $mod+Shift+v exec vivaldi
+bindsym $mod+Shift+t exec tor-browser
+bindsym $mod+Shift+o exec opera
+bindsym $mod+Shift+c exec chromium
+
+# --- APP LAUNCHER ---
+bindsym $mod+d exec $menu
+
+# --- LOCK / POWER ---
+bindsym $mod+Shift+r reload
+bindsym $mod+Shift+l exec $locker
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -B 'Yes' 'swaymsg exit'
+
+# --- SCREENSHOT ---
+bindsym Print exec grim ~/Pictures/screenshots/$(date +%Y%m%d_%H%M%S).png
+bindsym $mod+Print exec grim -g "$(slurp)" ~/Pictures/screenshots/$(date +%Y%m%d_%H%M%S).png
+
+# --- CLIPBOARD ---
+bindsym $mod+Shift+p exec cliphist list | wofi --dmenu | cliphist decode | wl-copy
+
+# --- WINDOW MANAGEMENT ---
+bindsym $mod+q kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+
+# splits
+bindsym $mod+b split h
+bindsym $mod+v split v
+
+# layout cycling
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# focus
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left  focus left
+bindsym $mod+Down  focus down
+bindsym $mod+Up    focus up
+bindsym $mod+Right focus right
+
+# move
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+semicolon move right
+bindsym $mod+Shift+Left  move left
+bindsym $mod+Shift+Down  move down
+bindsym $mod+Shift+Up    move up
+bindsym $mod+Shift+Right move right
+
+# resize mode
+mode "resize" {
+    bindsym h resize shrink width  10 px or 10 ppt
+    bindsym l resize grow   width  10 px or 10 ppt
+    bindsym k resize shrink height 10 px or 10 ppt
+    bindsym j resize grow   height 10 px or 10 ppt
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# --- WORKSPACES ---
+set $ws1  "1"
+set $ws2  "2"
+set $ws3  "3"
+set $ws4  "4"
+set $ws5  "5"
+set $ws6  "6"
+set $ws7  "7"
+set $ws8  "8"
+set $ws9  "9"
+set $ws10 "10"
+
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace $ws6
+bindsym $mod+7 workspace $ws7
+bindsym $mod+8 workspace $ws8
+bindsym $mod+9 workspace $ws9
+bindsym $mod+0 workspace $ws10
+
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Shift+6 move container to workspace $ws6
+bindsym $mod+Shift+7 move container to workspace $ws7
+bindsym $mod+Shift+8 move container to workspace $ws8
+bindsym $mod+Shift+9 move container to workspace $ws9
+bindsym $mod+Shift+0 move container to workspace $ws10
+
+# --- FLOATING RULES ---
+for_window [app_id="floating_term"]    floating enable, resize set 900 550, move position center
+for_window [app_id="tile_b"]           floating enable, resize set 840 480, move position 882 537
+for_window [app_id="mpv"]             floating enable, resize set 960 540, move position center
+for_window [app_id="pavucontrol"]     floating enable, resize set 700 450, move position center
+for_window [app_id="nm-connection-editor"] floating enable
+for_window [class=".*" title=".*[Pp]icture.in.[Pp]icture.*"] floating enable, sticky enable
+
+# --- BROWSER BOX — upper-left center slot, just right of left sidebar ---
+# position 190 = 180px sidebar + 8px outer gap + 2px breathing room
+# position 30  = 22px top bar + 8px outer gap
+# ---------------------------------------------------------------
+# FLOATING LAYOUT — 1920x1080 — two slot types:
+#
+#   [sidebar 180] [BROWSER COL 680x1020] [TILE A 840x495] [sidebar 180]
+#                  x=190  y=30            x=882  y=30
+#                                        [TILE B 840x495]
+#                                         x=882  y=537
+#
+# browsers  → tall thin left column
+# terminals → tile A (upper right of center)
+# misc apps → tile B (lower right of center) or centered
+# ---------------------------------------------------------------
+
+# BROWSER COLUMN — tall thin, left of center
+for_window [app_id="firefox"]          floating enable, resize set 680 1020, move position 190 30
+for_window [app_id="vivaldi-stable"]   floating enable, resize set 680 1020, move position 190 30
+for_window [app_id="chromium"]         floating enable, resize set 680 1020, move position 190 30
+for_window [app_id="opera"]            floating enable, resize set 680 1020, move position 190 30
+for_window [class="Opera"]             floating enable, resize set 680 1020, move position 190 30
+for_window [class="Tor Browser"]       floating enable, resize set 680 1020, move position 190 30
+
+# TILE A — upper right: terminals, code editors
+for_window [app_id="kitty"]            floating enable, resize set 840 495, move position 882 30
+for_window [app_id="foot"]             floating enable, resize set 840 495, move position 882 30
+for_window [app_id="alacritty"]        floating enable, resize set 840 495, move position 882 30
+
+# TILE B — lower right: file managers, misc
+for_window [app_id="thunar"]           floating enable, resize set 840 480, move position 882 537
+for_window [app_id="org.gnome.Nautilus"] floating enable, resize set 840 480, move position 882 537
+for_window [app_id="pcmanfm"]          floating enable, resize set 840 480, move position 882 537
+
+# --- IDLE / LOCK DAEMON ---
+exec_always swayidle -w \
+    timeout 600  '$locker' \
+    timeout 900  'swaymsg "output * dpms off"' \
+    resume       'swaymsg "output * dpms on"' \
+    before-sleep '$locker'
+
+# --- AUTOSTART ---
+exec_always ~/.config/sway/scripts/autostart.sh
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+
+# --- MEDIA KEYS ---
+bindsym XF86AudioRaiseVolume  exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ && notify-send -t 1000 -h string:x-canonical-private-synchronous:vol "vol" "$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"
+bindsym XF86AudioLowerVolume  exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && notify-send -t 1000 -h string:x-canonical-private-synchronous:vol "vol" "$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"
+bindsym XF86AudioMute         exec wpctl set-mute   @DEFAULT_AUDIO_SINK@ toggle && notify-send -t 1000 -h string:x-canonical-private-synchronous:vol "vol" "$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"
+bindsym XF86MonBrightnessUp   exec brightnessctl set 5%+
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+
+# --- BAR ---
+bar {
+    position top
+    status_command i3status --config ~/.config/i3status/config
+    height 22
+    workspace_buttons yes
+    binding_mode_indicator yes
+    separator_symbol " | "
+
+    font pango:Terminus Bold 9
+
+    colors {
+        background         #000000
+        statusline         #ff0000
+        separator          #3a0000
+        # class             border    bg        text
+        focused_workspace   #ff0000   #0d0000   #ff0000
+        active_workspace    #3a0000   #000000   #660000
+        inactive_workspace  #000000   #000000   #330000
+        urgent_workspace    #ff0000   #1a0000   #ffffff
+        binding_mode        #ff0000   #0d0000   #ff0000
+    }
+}
+
+# --- EWW SIDEBARS ---
+exec_always ~/.config/eww/scripts/start_eww.sh
+
+# --- APP DOCK ---
+# bottom center, offset 200px from left to clear eww left sidebar (180px)
+# -wm sway: active window tracking via IPC
+# -lp start -lc: launcher button opens nwggrid for searchable app grid
+exec_always sh -c 'pkill nwg-dock; sleep 1 && nwg-dock -p bottom -mb 6 -ml 200 -i 24 -s style.css -lp start -c "nwggrid"'
+
+# --- EWW KEYBINDINGS REF ---
+bindsym $mod+slash exec eww open --toggle keybindings-ref
+
+# --- EWW AGENT CHAT ---
+bindsym $mod+Shift+a exec bash ~/.config/eww/scripts/agent_toggle.sh
