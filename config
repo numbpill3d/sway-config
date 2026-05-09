@@ -4,7 +4,7 @@
 
 # --- VARIABLES ---
 set $mod Mod4
-set $term kitty
+set $term konsole
 set $menu env XDG_DATA_DIRS=/var/lib/flatpak/exports/share:/home/deadgirl/.local/share/flatpak/exports/share:/usr/local/share:/usr/share wofi --show drun --style ~/.config/wofi/style.css
 set $locker swaylock -f -c 000000 --inside-color 000000 --ring-color ff0000 --key-hl-color ff0000 --line-color 000000 --text-color ff0000 --separator-color 000000
 
@@ -12,7 +12,7 @@ set $locker swaylock -f -c 000000 --inside-color 000000 --ring-color ff0000 --ke
 output * bg #000000 solid_color
 
 # --- CURSOR ---
-seat * xcursor_theme dsi-cursors 24
+seat * xcursor_theme runescape-dragon2h 24
 
 # --- INPUT ---
 input "type:keyboard" {
@@ -74,6 +74,7 @@ bindsym $mod+d exec $menu
 bindsym $mod+Shift+r reload
 bindsym $mod+Shift+l exec $locker
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -B 'Yes' 'swaymsg exit'
+bindsym $mod+ctrl+s exec $term --class os_settings -e os-settings
 
 # --- SCREENSHOT ---
 bindsym Print exec grim ~/Pictures/screenshots/$(date +%Y%m%d_%H%M%S).png
@@ -165,6 +166,7 @@ bindsym $mod+Shift+0 move container to workspace $ws10
 
 # --- FLOATING RULES ---
 for_window [app_id="floating_term"]    floating enable, resize set 900 550, move position center
+for_window [app_id="os_settings"]      floating enable, resize set 620 420, move position center
 for_window [app_id="tile_b"]           floating enable, resize set 840 480, move position 882 537
 for_window [app_id="mpv"]             floating enable, resize set 960 540, move position center
 for_window [app_id="pavucontrol"]     floating enable, resize set 700 450, move position center
@@ -196,9 +198,10 @@ for_window [class="Opera"]             floating enable, resize set 680 1020, mov
 for_window [class="Tor Browser"]       floating enable, resize set 680 1020, move position 190 30
 
 # TILE A — upper right: terminals, code editors
-for_window [app_id="kitty"]            floating enable, resize set 840 495, move position 882 30
-for_window [app_id="foot"]             floating enable, resize set 840 495, move position 882 30
-for_window [app_id="alacritty"]        floating enable, resize set 840 495, move position 882 30
+for_window [app_id="kitty"]            floating enable, resize set 840 495, move position 882 30, border normal 2
+for_window [app_id="foot"]             floating enable, resize set 840 495, move position 882 30, border normal 2
+for_window [app_id="alacritty"]        floating enable, resize set 840 495, move position 882 30, border normal 2
+for_window [class="konsole"]           floating enable, resize set 840 495, move position 882 30, border normal 2
 
 # TILE B — lower right: file managers, misc
 for_window [app_id="thunar"]           floating enable, resize set 840 480, move position 882 537
@@ -262,3 +265,9 @@ bindsym $mod+slash exec eww open --toggle keybindings-ref
 
 # --- EWW AGENT CHAT ---
 bindsym $mod+Shift+a exec bash ~/.config/eww/scripts/agent_toggle.sh
+
+# --- EWW WARDRIVE MAP ---
+bindsym $mod+Shift+w exec eww open --toggle wardrive-map
+
+# Polkit agent
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
